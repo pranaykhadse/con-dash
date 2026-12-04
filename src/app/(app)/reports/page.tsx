@@ -9,8 +9,11 @@ import { Card, PageHeader, Progress, Table } from "@/components/ui";
 export default async function Reports() {
   const ctx = await getCtx();
   if (!can(ctx.profile.role, "viewFinance")) redirect("/dashboard");
-  const { data: projects } = await ctx.supabase.from("projects").select("id, name, status, contract_value, budget").neq("status", "archived").order("name");
-  const [fin, sum] = [await financials(ctx), await summaries(ctx)];
+  const [{ data: projects }, fin, sum] = await Promise.all([
+    ctx.supabase.from("projects").select("id, name, status, contract_value, budget").neq("status", "archived").order("name"),
+    financials(ctx),
+    summaries(ctx),
+  ]);
   const exp = (t: string, l: string) => <a href={`/api/export?type=${t}`} className="btn btn-sm"><Download size={14} /> {l}</a>;
   return (
     <>

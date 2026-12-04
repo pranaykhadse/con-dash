@@ -11,9 +11,11 @@ const FILTERS = ["active", "on_hold", "completed", "archived"];
 export default async function Projects({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status = "active" } = await searchParams;
   const ctx = await getCtx();
-  const { data: all } = await ctx.supabase.from("projects").select("*").order("created_at", { ascending: false });
-  const sum = await summaries(ctx);
-  const fin = await financials(ctx);
+  const [{ data: all }, sum, fin] = await Promise.all([
+    ctx.supabase.from("projects").select("*").order("created_at", { ascending: false }),
+    summaries(ctx),
+    financials(ctx),
+  ]);
   const money = can(ctx.profile.role, "viewFinance");
   const counts = Object.fromEntries(FILTERS.map((f) => [f, (all ?? []).filter((p) => p.status === f).length]));
   const delayed = (all ?? []).filter((p) => p.status === "active" && scheduleState(p, num(sum.get(p.id)?.progress_pct)) === "delayed").length;

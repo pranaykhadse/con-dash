@@ -18,13 +18,15 @@ export async function proxy(request: NextRequest) {
       },
     },
   );
-  const { data } = await supabase.auth.getUser();
+  // Local JWT check (no network call); still refreshes the session cookie when the token is near expiry.
+  const { data } = await supabase.auth.getClaims();
+  const signedIn = !!data?.claims?.sub;
   const path = request.nextUrl.pathname;
   const isAuthPage = path === "/login" || path === "/signup";
-  if (!data.user && !isAuthPage) {
+  if (!signedIn && !isAuthPage) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
-  if (data.user && isAuthPage) {
+  if (signedIn && isAuthPage) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
   return response;

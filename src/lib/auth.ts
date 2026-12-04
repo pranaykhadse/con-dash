@@ -11,13 +11,16 @@ export type Ctx = {
 
 export const getCtx = cache(async (): Promise<Ctx> => {
   const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect("/login");
+  // getClaims verifies the JWT locally (signing keys are cached), saving a network round trip to Supabase Auth.
+  const { data: claims } = await supabase.auth.getClaims();
+  const sub = claims?.claims?.sub;
+  if (!sub) redirect("/login");
+  const user = { id: sub, email: claims?.claims?.email as string | undefined };
   const { data: profile } = await supabase
     .from("profiles")
     .select("id, org_id, full_name, role, email")
-    .eq("id", data.user.id)
+    .eq("id", user.id)
     .single();
   if (!profile) redirect("/login");
-  return { supabase, user: data.user, profile: profile as Ctx["profile"] };
+  return { supabase, user, profile: profile as Ctx["profile"] };
 });

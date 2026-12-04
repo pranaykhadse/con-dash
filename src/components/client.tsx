@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Plus, Printer, X } from "lucide-react";
 
 function FlashInner() {
@@ -85,4 +85,54 @@ export function LiveAmount({ qtyName, rateName }: { qtyName: string; rateName: s
       <div className="flex items-center rounded-lg bg-slate-50 px-3 text-sm text-slate-600">₹{((Number(q) || 0) * (Number(r) || 0)).toLocaleString("en-IN")}</div>
     </div>
   );
+}
+
+/** Thin top progress bar: starts on any internal link click, ends when the URL changes. */
+function NavProgressInner() {
+  const path = usePathname();
+  const sp = useSearchParams().toString();
+  const [on, setOn] = useState(false);
+  useEffect(() => { setOn(false); }, [path, sp]);
+  useEffect(() => {
+    const click = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.("a");
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank" || a.hasAttribute("download")) return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+      setOn(true);
+      setTimeout(() => setOn(false), 15000);
+    };
+    document.addEventListener("click", click);
+    return () => document.removeEventListener("click", click);
+  }, []);
+  return on ? <div className="nav-progress no-print" role="progressbar" aria-label="Loading" /> : null;
+}
+export function NavProgress() {
+  return <Suspense><NavProgressInner /></Suspense>;
+}
+
+/**
+ * Marks a form as pending on submit (spinner on its buttons, see globals.css) and blocks double submits.
+ * Cleared when the URL changes or after 12 seconds.
+ */
+function PendingFormsInner() {
+  useEffect(() => {
+    const submit = (e: Event) => {
+      const f = e.target as HTMLFormElement;
+      if (!(f instanceof HTMLFormElement)) return;
+      if (f.dataset.pending) { e.preventDefault(); e.stopPropagation(); return; }
+      if (!f.checkValidity()) return;
+      f.dataset.pending = "1";
+      setTimeout(() => delete f.dataset.pending, 12000);
+    };
+    document.addEventListener("submit", submit, true);
+    return () => document.removeEventListener("submit", submit, true);
+  }, []);
+  const path = usePathname();
+  const sp = useSearchParams().toString();
+  useEffect(() => { document.querySelectorAll("form[data-pending]").forEach((f) => delete (f as HTMLElement).dataset.pending); }, [path, sp]);
+  return null;
+}
+export function PendingForms() {
+  return <Suspense><PendingFormsInner /></Suspense>;
 }
