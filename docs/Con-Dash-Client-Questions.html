@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Con Dash – Client Questions</title>
+<style>
+  :root { --amber:#b45309; --ink:#0f172a; --mut:#475569; --line:#cbd5e1; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { font: 14.5px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); max-width: 880px; margin: 0 auto; padding: 28px 24px 60px; }
+  h1 { font-size: 28px; margin: 0 0 4px; } h1 span { color: var(--amber); }
+  h2 { font-size: 19px; margin: 30px 0 4px; padding-top: 12px; border-top: 2px solid var(--line); break-after: avoid; }
+  .sub { color: var(--mut); margin: 0 0 14px; }
+  .why { color: var(--mut); font-size: 13px; margin: 0 0 6px; }
+  ol { padding-left: 24px; margin: 6px 0; } li { margin: 6px 0; break-inside: avoid; }
+  li .listen { display: block; color: var(--mut); font-size: 12.5px; }
+  .box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 9px 14px; margin: 10px 0; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13.5px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); } td.w { height: 34px; }
+  .lines div { border-bottom: 1px solid var(--line); height: 26px; }
+  @media print { body { padding: 0; font-size: 12.5px; } .pb { break-before: page; } }
+</style>
+</head>
+<body>
+
+<h1>Con <span>Dash</span> – Questions to ask the client</h1>
+<p class="sub">Use these during and after the demo to learn how the client really works, what matters most to them, and what they need before they can use Con Dash. Ask, listen, and write their exact words in the notes columns.</p>
+
+<div class="box"><b>How to use this sheet.</b> Do not ask every question. Pick 3–5 per section, in the order they come up in the demo. Open questions ("how do you…") get better answers than yes/no. The grey line under some questions says what to listen for.</div>
+
+<table>
+  <tr><th style="width:22%">Client / company</th><td class="w"></td><th style="width:14%">Date</th><td class="w"></td></tr>
+  <tr><th>People present (name, role)</th><td class="w" colspan="3"></td></tr>
+  <tr><th>Presented by</th><td class="w"></td><th>Next step</th><td class="w"></td></tr>
+</table>
+
+<h2>1. About their business</h2>
+<p class="why">Understand the size and shape of the company first.</p>
+<ol>
+  <li>What kind of work do you do: construction, interiors, renovation, or a mix?</li>
+  <li>How many projects are running at the same time, and how big is a typical one (value, duration)?</li>
+  <li>How many people work on a project: office staff, site engineers, supervisors, contractors?
+    <span class="listen">Listen for: number of users and which roles they would need.</span></li>
+  <li>Do you have more than one office or site location? Who is where?</li>
+  <li>Do you mostly work for clients directly, or as a contractor for another company?</li>
+</ol>
+
+<h2>2. How they work today</h2>
+<p class="why">Find out what Con Dash would replace.</p>
+<ol>
+  <li>How do you track project progress today: Excel, WhatsApp, paper, another software?
+    <span class="listen">Listen for: what they will need to move away from, and what they may want to keep.</span></li>
+  <li>How do site engineers report daily work, and how long does it take to reach the office?</li>
+  <li>How do you know on any given day whether a project is on schedule and within budget?</li>
+  <li>Who prepares the BOQ and in what format? Do you reuse BOQs from earlier projects?</li>
+  <li>Walk me through how a material gets from "we need it" to "it is on site". Where does it get stuck?</li>
+  <li>How are expenses and receipts collected and approved today?</li>
+  <li>Where do you keep drawings, agreements and invoices? How do people find the latest version?</li>
+</ol>
+
+<h2>3. Pain points and priorities</h2>
+<p class="why">This tells you what to emphasise in the follow-up.</p>
+<ol>
+  <li>What is the single biggest problem in running your projects today?</li>
+  <li>Think of the last project that went over budget or late. What went wrong, and when did you find out?</li>
+  <li>How often do materials arrive late, arrive wrong, get over-ordered or go missing?</li>
+  <li>How much time does the owner or manager spend asking for status instead of seeing it?</li>
+  <li>If we could fix only one thing in the first month, what should it be?</li>
+</ol>
+
+<h2>4. Reactions to what they saw</h2>
+<p class="why">Ask straight after each part of the demo.</p>
+<ol>
+  <li><b>Dashboard:</b> Is this the view you would want every morning? What is missing?</li>
+  <li><b>BOQ:</b> Does the structure (category, item, quantity, estimated and client rate) match how you prepare estimates? Do you need other columns, such as labour and material split or taxes?</li>
+  <li><b>Tasks:</b> Do you plan with dependencies (this task cannot start until that one is done)? Do you need a Gantt chart?</li>
+  <li><b>Site updates:</b> Could your site engineers submit this from a phone daily? What would stop them: signal, language, time?</li>
+  <li><b>Approvals:</b> Who should approve site updates, material requests and expenses in your company? Any limits by amount?</li>
+  <li><b>Purchasing:</b> Does request → approval → PO → delivery match your process? Do you take multiple quotes and compare them?</li>
+  <li><b>Stock:</b> Do you track stock on site by project, or in a central store as well?</li>
+  <li><b>Expenses and budget:</b> Are budget, actual and committed the numbers you care about? What else do you track, such as retention or advances?</li>
+  <li><b>Documents:</b> Do you need approvals on drawings, or sharing with clients and vendors?</li>
+  <li><b>Reports:</b> Which reports do you give your clients or partners today? Can we see an example?</li>
+</ol>
+
+<h2 class="pb">5. People, roles and access</h2>
+<p class="why">Con Dash has five roles: Admin, Project manager, Site engineer, Purchase team and Finance.</p>
+<ol>
+  <li>Do these five roles match your company? Which roles are missing (for example client, vendor, supervisor, accountant)?</li>
+  <li>Should any person see everything, or only the projects they work on?</li>
+  <li>Who should be able to see money: budgets, rates and expenses?</li>
+  <li>Does the owner need to approve everything, or only items above a certain value?</li>
+  <li>Would your clients want their own login to see progress and photos?</li>
+  <li>Do your site teams work in English, Hindi or another language?</li>
+</ol>
+
+<h2>6. Data, setup and switching over</h2>
+<ol>
+  <li>What existing data would you want to bring in: BOQs, vendor lists, material lists, running projects?
+    <span class="listen">Listen for: volume, file formats, who owns the data.</span></li>
+  <li>Should we start with one live project as a pilot, or move everything at once?</li>
+  <li>Who in your team would own the system day to day (the admin)?</li>
+  <li>How much training would your people need, and how do they learn best: a session, videos, a written guide?</li>
+  <li>Do you use other software that Con Dash would need to work with, such as accounting (Tally, Zoho), WhatsApp, Google Drive or email?</li>
+</ol>
+
+<h2>7. Devices, internet and security</h2>
+<ol>
+  <li>What devices do site teams use: Android, iPhone, laptops? Do they have mobile data at site?
+    <span class="listen">Listen for: if poor signal is common, ask how important offline use is.</span></li>
+  <li>Would you prefer an app from the app store, or is a website on the phone acceptable?</li>
+  <li>How sensitive is your data? Any rules about where it must be stored or who may access it?</li>
+  <li>What would happen if the system was unavailable for a few hours? How critical is it?</li>
+  <li>Do you need a record of who changed what and when, for audits or disputes? (Con Dash keeps an activity history.)</li>
+</ol>
+
+<h2>8. Features they may ask for (not in the first version)</h2>
+<p class="why">Do not promise anything. Note how important each one is to them: High / Medium / Low.</p>
+<table>
+  <tr><th>Feature</th><th style="width:14%">Priority</th><th>Their words / use case</th></tr>
+  <tr><td>Comments and discussion on a record</td><td class="w"></td><td></td></tr>
+  <tr><td>Real PDF reports and purchase orders with company letterhead</td><td class="w"></td><td></td></tr>
+  <tr><td>Quote requests to vendors and quote comparison</td><td class="w"></td><td></td></tr>
+  <tr><td>Task dependencies and Gantt chart</td><td class="w"></td><td></td></tr>
+  <tr><td>Client portal (progress, photos, approvals)</td><td class="w"></td><td></td></tr>
+  <tr><td>Vendor portal or vendor payments</td><td class="w"></td><td></td></tr>
+  <tr><td>Native mobile app and offline work</td><td class="w"></td><td></td></tr>
+  <tr><td>Accounting integration (Tally, Zoho, etc.)</td><td class="w"></td><td></td></tr>
+  <tr><td>WhatsApp or email notifications</td><td class="w"></td><td></td></tr>
+  <tr><td>Labour attendance and wages</td><td class="w"></td><td></td></tr>
+  <tr><td>Other:</td><td class="w"></td><td></td></tr>
+</table>
+
+<h2>9. Decision, timing and commercials</h2>
+<ol>
+  <li>Who else needs to see this before a decision is made?</li>
+  <li>What would make this a clear yes for you? What would make it a no?</li>
+  <li>When would you like to start, and is there a project that could be the first?</li>
+  <li>How are you thinking about budget: per user, per project, a flat fee, or a one-time cost?</li>
+  <li>Are you looking at other tools? What do you like or dislike about them?</li>
+  <li>What do you need from us next: a trial account, a proposal, a second demo for your team?</li>
+</ol>
+
+<h2>10. Closing questions</h2>
+<ol>
+  <li>What did you like most today?</li>
+  <li>What worried you or looked confusing?</li>
+  <li>What is the one thing we must get right for you to use this every day?</li>
+  <li>Is there anything we did not cover that matters to you?</li>
+  <li>Who is the best person to follow up with, and what is the best way to reach them?</li>
+</ol>
+
+<h2 class="pb">Notes</h2>
+<table>
+  <tr><th style="width:50%">What they liked</th><th>Concerns / objections</th></tr>
+  <tr><td class="w" style="height:130px"></td><td></td></tr>
+  <tr><th>Must-have requirements</th><th>Follow-up actions (who, by when)</th></tr>
+  <tr><td class="w" style="height:130px"></td><td></td></tr>
+</table>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+
+</body>
+</html>
