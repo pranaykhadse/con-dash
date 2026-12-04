@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conDash – Demo and Test Guide</title>
+<style>
+  :root { --amber:#b45309; --ink:#0f172a; --mut:#475569; --line:#e2e8f0; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { font: 15px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); max-width: 900px; margin: 0 auto; padding: 32px 24px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; } h1 span { color: var(--amber); }
+  h2 { font-size: 21px; margin: 40px 0 8px; padding-top: 14px; border-top: 2px solid var(--line); }
+  h3 { font-size: 16px; margin: 22px 0 4px; }
+  p, li { margin: 4px 0; } ul, ol { padding-left: 22px; }
+  .sub { color: var(--mut); margin-bottom: 18px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); }
+  .box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .ok { background: #ecfdf5; border-color: #6ee7b7; }
+  .say { color: var(--mut); font-style: italic; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .step { background: var(--bg); border-left: 4px solid var(--amber); padding: 8px 14px; margin: 10px 0; border-radius: 4px; }
+  .step b.t { color: var(--amber); }
+  input[type=checkbox] { transform: scale(1.2); margin-right: 6px; }
+  nav.toc a { display: inline-block; margin: 2px 10px 2px 0; color: var(--amber); text-decoration: none; }
+  @media print { body { padding: 0; font-size: 12.5px; } h2 { break-after: avoid; } .step, table, .box { break-inside: avoid; } nav.toc { display: none; } }
+</style>
+</head>
+<body>
+
+<h1>con<span>Dash</span> – Demo and Test Guide</h1>
+<p class="sub">Construction &amp; interior project management. For the person giving the client demo. Read sections 1–3 before the demo, use section 4 as the script, and section 7 to check that everything works.</p>
+
+<nav class="toc">
+  <a href="#what">1. What it is</a> <a href="#access">2. Access &amp; roles</a> <a href="#prep">3. Before the demo</a>
+  <a href="#script">4. Demo script</a> <a href="#rules">5. Rules to show off</a> <a href="#modules">6. Module reference</a>
+  <a href="#test">7. Test checklist</a> <a href="#admin">8. Admin tasks</a> <a href="#trouble">9. Troubleshooting</a> <a href="#limits">10. Limits</a>
+</nav>
+
+<h2 id="what">1. What conDash is</h2>
+<p>One place for a construction or interiors company to run a project from estimate to handover. Eight connected modules:</p>
+<table>
+  <tr><th>Module</th><th>What it does</th></tr>
+  <tr><td>Dashboard</td><td>All projects at a glance: value, progress, budget used, overdue tasks, pending approvals, latest site updates.</td></tr>
+  <tr><td>Projects</td><td>One workspace per project with tabs: Overview, BOQ, Tasks &amp; Schedule, Site Updates, Materials, Expenses, Documents, Team, Activity History.</td></tr>
+  <tr><td>BOQ &amp; budget</td><td>Bill of Quantities: items, quantities, estimated and client rates. Progress is measured against it.</td></tr>
+  <tr><td>Tasks</td><td>Board, list and timeline views. Tasks can be linked to a BOQ item and then follow its progress.</td></tr>
+  <tr><td>Site progress</td><td>Daily updates from site (summary, workers, hours, photos, quantities done). Approved updates move the BOQ and dashboard.</td></tr>
+  <tr><td>Purchase &amp; materials</td><td>Material request → approval → purchase order → delivery (partial allowed) → stock on site → issue to work.</td></tr>
+  <tr><td>Expenses</td><td>Labour, transport, equipment and other costs with receipts and approval. Feeds budget vs actual.</td></tr>
+  <tr><td>Documents</td><td>Drawings, agreements, invoices in folders with version history. Private, opened through secure links.</td></tr>
+</table>
+<div class="box ok"><b>The one idea to explain:</b> data is entered once and flows everywhere. A site engineer's approved update raises BOQ progress, which updates the task, the project percentage and the dashboard. Nobody types progress twice.</div>
+
+<h2 id="access">2. Access and roles</h2>
+<table>
+  <tr><th>Item</th><th>Value</th></tr>
+  <tr><td>Live address</td><td><code>https://con-dash.netlify.app</code> (works on laptop and phone browsers)</td></tr>
+  <tr><td>Admin account</td><td>Pranay Khadse, <code>pranay.handysolver@gmail.com</code> (password held by Pranay)</td></tr>
+  <tr><td>Site engineer account</td><td>Tushar Bali, <code>tushar.handysolver@gmail.com</code> (password set by Pranay when the user was created)</td></tr>
+  <tr><td>Sample project</td><td>"Corporate Office Fit-out", Gurugram, client Apex Consulting Pvt Ltd (fictional), contract value ₹50 lakh, estimate ₹40 lakh. 25 BOQ items, 20 tasks, 5 vendors, 30 materials, 10 purchase orders, 20 expenses, 15 site updates, 11 documents, about 46% complete.</td></tr>
+</table>
+<p>Passwords are not written in this file on purpose. Ask Pranay for them, and change them after the demo.</p>
+
+<h3>What each role can do</h3>
+<table>
+  <tr><th>Role</th><th>Sees</th><th>Can do</th><th>Cannot do</th></tr>
+  <tr><td><b>Admin</b></td><td>Everything, all projects</td><td>All actions, manage users, approve anything (including own entries)</td><td>–</td></tr>
+  <tr><td><b>Project manager</b></td><td>Projects they are a member of, finance</td><td>Create projects, manage BOQ, assign tasks, approve site updates, requests and expenses</td><td>Create POs, manage users</td></tr>
+  <tr><td><b>Site engineer</b></td><td>Only projects they are added to; no Reports or Settings</td><td>Submit site updates, request material, record deliveries, submit expenses, upload documents, work on tasks</td><td>Approve anything, edit BOQ, create POs, create projects</td></tr>
+  <tr><td><b>Purchase team</b></td><td>Projects they are added to</td><td>Create POs, manage vendors and materials, record deliveries, request material</td><td>Approve requests, edit BOQ</td></tr>
+  <tr><td><b>Finance</b></td><td>Projects they are added to, reports</td><td>Approve expenses, view budget vs actual and reports</td><td>Approve site updates, create POs</td></tr>
+</table>
+<div class="box">A non-admin user only sees a project after an admin adds them under that project's <b>Team</b> tab. If a new user sees an empty dashboard, this is why.</div>
+
+<h2 id="prep">3. Before the demo</h2>
+<ul>
+  <li><input type="checkbox"> Open the site 10 minutes early and sign in as Pranay. The first page after a quiet period can take a few seconds; later pages take about 1–2 seconds.</li>
+  <li><input type="checkbox"> Sign in as Tushar on a phone (or a second browser window) to play the site engineer.</li>
+  <li><input type="checkbox"> Keep a small photo on the phone for the site update, and one PDF or image for the document upload.</li>
+  <li><input type="checkbox"> <b>Use a fresh copy so the demo doesn't disturb the original data:</b> Settings → <b>Add sample project</b>. Run the whole demo inside that copy, then <b>Archive</b> it afterward (project → Actions → Archive).</li>
+  <li><input type="checkbox"> Make sure Tushar is on the Team tab of the project you demo (project → Team → Add to project).</li>
+  <li><input type="checkbox"> Close other tabs and turn off notifications on the laptop.</li>
+</ul>
+
+<h2 id="script">4. Demo script (about 15–20 minutes)</h2>
+<p>Each step says what to click, what to say and what the client should see. <span class="say">Italic text is a suggested line.</span></p>
+
+<div class="step"><b class="t">Step 1 – Dashboard (1 min)</b><br>
+Sign in as Pranay. Point to: active projects, total value, <b>pending approvals</b>, overdue tasks, progress per project, recent site updates, and the five quick buttons (New project, Daily update, Request material, Add expense, Approvals).<br>
+<span class="say">"This is the owner's morning view: what is on track, what is late, what is waiting for me."</span></div>
+
+<div class="step"><b class="t">Step 2 – Open a project (2 min)</b><br>
+Projects → open <b>Corporate Office Fit-out</b>. Show the Overview: progress by work category, next tasks, latest site updates, budget used. Show the tab row across the top.<br>
+<span class="say">"Everything about this job lives here. Site, office and accounts all see the same numbers."</span></div>
+
+<div class="step"><b class="t">Step 3 – BOQ (2 min)</b><br>
+BOQ tab. Show categories, quantity, estimated rate vs client rate, completed quantity and %. Add one item (category, unit, name, quantity, rate): it appears as a <b>draft</b>. Click <b>Approve draft item</b>. Show the <b>Excel</b> and <b>PDF</b> buttons (and the import template if you want to show bulk entry).<br>
+<span class="say">"Estimate and client rate sit side by side, so margin is visible from day one. Progress comes only from approved site work."</span></div>
+
+<div class="step"><b class="t">Step 4 – Tasks (2 min)</b><br>
+Tasks &amp; Schedule tab. Switch between <b>Board</b>, <b>List</b> and <b>Timeline</b>. Add a task (title, assignee, optional BOQ item, priority, dates). Move one with Start / Done.<br>
+<span class="say">"Tasks linked to a BOQ item follow that item's progress automatically."</span></div>
+
+<div class="step"><b class="t">Step 5 – Site update from the phone, then approval (4 min) – the key moment</b><br>
+<b>On the phone, signed in as Tushar:</b> Projects → the project → Site Updates → new update. Enter a summary, workers, hours, add a photo, and enter a quantity done against one BOQ item (only approved BOQ items are listed). Submit. It shows as pending.<br>
+<b>On the laptop, as Pranay:</b> the Approvals badge goes up. Open <b>Approvals</b>, read the update, click <b>Approve</b>.<br>
+Now show: BOQ completed quantity rose, the linked task moved, project progress and the dashboard changed.<br>
+<span class="say">"The engineer reports from site in two minutes. The manager approves in one click. The numbers update everywhere, with a record of who did what."</span></div>
+
+<div class="step"><b class="t">Step 6 – Procurement chain (4 min)</b><br>
+1. As Tushar: Purchases → New request (or project → Materials). Pick project, materials and quantities. Submit.<br>
+2. As Pranay: Approvals → Material requests → Approve.<br>
+3. As Pranay: Purchases → <b>New purchase order</b>. Pick project, vendor, materials, quantity and rate. The PO number (PO-00xx) is created automatically. Open the PO to show Print / Save PDF.<br>
+4. On the PO page, under <b>Record delivery</b>, enter received and accepted quantities for part of the order. Status becomes <b>Partially received</b>. Deliver the rest: status becomes <b>Received</b>.<br>
+5. Inventory (or project Materials tab): stock rose by the accepted quantity. Use <b>Issue material to work</b> to issue some to a BOQ item.<br>
+<span class="say">"Every step is approved and numbered. Stock on site is always accepted deliveries minus issues."</span></div>
+
+<div class="step"><b class="t">Step 7 – Expenses and budget (2 min)</b><br>
+Project → Expenses tab → add an expense (category, amount, date, description, optional receipt). Approve it as Pranay. Show the budget vs actual on the project and on <b>Reports</b>: budget, actual, committed (ordered but not delivered), available, % used.<br>
+<span class="say">"Committed means money already promised to vendors but not yet delivered, so you see the real position before invoices arrive."</span></div>
+
+<div class="step"><b class="t">Step 8 – Documents (1 min)</b><br>
+Documents tab → folders (drawings, agreements, invoices…). Upload a file. Upload the same name again to show a new <b>version</b>; the old one is kept.<br>
+<span class="say">"Files are private and open through secure, expiring links."</span></div>
+
+<div class="step"><b class="t">Step 9 – Reports and exports (1 min)</b><br>
+Reports → table of all projects (budget, actual, committed, available, utilised, progress). Download <b>Budget vs actual</b>, <b>All BOQ</b>, <b>Expenses</b>, <b>Stock</b> as Excel.</div>
+
+<div class="step"><b class="t">Step 10 – Accountability and users (2 min)</b><br>
+Project → <b>Activity History</b>: every create, update and approval with who and when. Then Settings (admin only): users and roles, <b>Add a user</b>, <b>Disable</b> / <b>Enable</b>. A disabled user is refused at sign-in and logged out on their next click.<br>
+<span class="say">"Nothing changes without a trace, and you control who can get in."</span></div>
+
+<h2 id="rules">5. Built-in rules worth showing</h2>
+<p>These are good "what if" moments. Each one is enforced by the database, not just hidden in the screen.</p>
+<table>
+  <tr><th>Try this</th><th>What happens</th></tr>
+  <tr><td>Engineer tries to approve their own update or expense</td><td>No Approve button is shown, and the database rejects it if forced. Only an admin may approve their own items.</td></tr>
+  <tr><td>Record a delivery for more than was ordered</td><td>Rejected: "You cannot receive more than was ordered".</td></tr>
+  <tr><td>Issue more material than is in stock</td><td>Rejected. Stock can never go negative.</td></tr>
+  <tr><td>Change an approved item back</td><td>Not allowed. Approved records are locked.</td></tr>
+  <tr><td>Engineer opens Reports or Settings</td><td>Not in the menu, and typing the address sends them back to the dashboard.</td></tr>
+  <tr><td>User not on a project's Team</td><td>The project is invisible to them.</td></tr>
+  <tr><td>Another company's data</td><td>Each company sees only its own data.</td></tr>
+  <tr><td>Disabled user</td><td>Refused at sign-in with "Your account is disabled".</td></tr>
+</table>
+
+<h2 id="modules">6. Module reference – how each part works</h2>
+
+<h3>Dashboard and navigation</h3>
+<p>Left menu on a laptop, bottom bar on a phone ("More" opens the rest). The bell and the <b>Approvals</b> badge show how many items wait for you. <b>My Tasks</b> lists tasks assigned to you across all projects.</p>
+
+<h3>Projects</h3>
+<p>Create with name, client, location, type, manager, dates, contract value and budget. Actions menu: Edit, Duplicate, Put on hold, Mark completed, Archive, Reactivate. Admins see all projects; others see projects they are members of.</p>
+
+<h3>BOQ</h3>
+<p>New items start as <b>draft</b> and are approved in one click. Estimated amount = quantity × estimated rate; client amount = quantity × client rate. Excel import (template provided), Excel export, print-friendly PDF page. <b>Completed quantity only increases when a site update is approved.</b></p>
+
+<h3>Tasks</h3>
+<p>Statuses To do / In progress / Done, priorities, assignee, dates. When linked to a BOQ item the task moves to In progress on first approved work and to Done when the BOQ item is fully completed. Overdue tasks are counted on the dashboard.</p>
+
+<h3>Site updates</h3>
+<p>Date, summary, workers, hours, photos, issues, and quantities done per approved BOQ item. Status: pending → approved or rejected. The author cannot approve their own update unless they are an admin.</p>
+
+<h3>Purchases and materials</h3>
+<p>Flow: <b>Material request</b> (MR-0001…) → approval by admin or project manager → <b>Purchase order</b> (PO-0001…, by admin or purchase team) → <b>Delivery / GRN</b> (GRN-0001…, received vs accepted) → stock → <b>issue</b> to work. A PO can be short-closed or cancelled. Vendors and materials are managed under Inventory → Vendors &amp; materials.</p>
+
+<h3>Cost tracking</h3>
+<table>
+  <tr><th>Figure</th><th>Meaning</th></tr>
+  <tr><td>Budget</td><td>Set on the project.</td></tr>
+  <tr><td>Actual</td><td>Approved expenses + accepted deliveries valued at PO rate.</td></tr>
+  <tr><td>Committed</td><td>Value of POs ordered but not yet delivered.</td></tr>
+  <tr><td>Available</td><td>Budget − actual − committed.</td></tr>
+</table>
+<p>Material purchases are not entered again as expenses, so nothing is counted twice.</p>
+
+<h3>Documents</h3>
+<p>Folders per project, upload any common file, new upload with the same name becomes the next version. Opened via short-lived secure links.</p>
+
+<h3>Activity history and notifications</h3>
+<p>Every important change is logged with user and time. Approvers get notifications when something needs a decision; the Approvals page has a "Mark all read" button.</p>
+
+<h2 id="test">7. Test checklist (tick as you go)</h2>
+<p>Run this once before the demo, using the fresh sample copy. Total time about 30 minutes. "Expected" is what you should see.</p>
+
+<h3>A. Sign-in and access</h3>
+<table>
+  <tr><th></th><th>Test</th><th>Expected</th></tr>
+  <tr><td><input type="checkbox"></td><td>Sign in as Pranay</td><td>Dashboard opens with the project and numbers.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Sign in as Tushar (phone)</td><td>Dashboard opens. Menu has no Reports or Settings.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Wrong password</td><td>Error message, stays on login.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Sign out</td><td>Back at login; the address bar cannot reopen the app until signed in again.</td></tr>
+</table>
+
+<h3>B. Project, BOQ, tasks</h3>
+<table>
+  <tr><td><input type="checkbox"></td><td>Add a BOQ item</td><td>Appears as draft; "Approve draft item" turns it approved.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Download BOQ Excel and open the PDF page</td><td>File downloads; print page opens.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Add a task, move it Start → Done</td><td>Status changes; board, list and timeline show it.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Duplicate the project, then archive the copy</td><td>Copy appears, then disappears from the active list.</td></tr>
+</table>
+
+<h3>C. Site update and approval</h3>
+<table>
+  <tr><td><input type="checkbox"></td><td>Engineer submits an update with a photo and a quantity</td><td>"Update submitted for approval"; shows pending.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Engineer looks for an Approve button</td><td>None.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Admin approves it on the Approvals page</td><td>"Approved. BOQ progress and dashboard updated." BOQ completed quantity and project % rise.</td></tr>
+</table>
+
+<h3>D. Procurement</h3>
+<table>
+  <tr><td><input type="checkbox"></td><td>Engineer requests a material</td><td>MR-number created, pending.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Admin approves the request</td><td>"Request approved. The purchase team can now raise a PO."</td></tr>
+  <tr><td><input type="checkbox"></td><td>Create a PO for 5 units</td><td>PO number created, status Ordered.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Receive 6 units</td><td>Rejected: cannot receive more than ordered.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Receive 3, then 2</td><td>Partially received, then Received. Stock rises by 5.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Issue more than the stock</td><td>Rejected.</td></tr>
+</table>
+
+<h3>E. Expenses, documents, reports</h3>
+<table>
+  <tr><td><input type="checkbox"></td><td>Submit an expense, approve it as admin</td><td>Shows Approved; actual cost rises on Reports.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Upload a document, upload the same name again</td><td>Two versions; the file opens from its link.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Reports → download all four Excel files</td><td>Four files download and open.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Project → Activity History</td><td>Your test actions are listed with name and time.</td></tr>
+</table>
+
+<h3>F. Users</h3>
+<table>
+  <tr><td><input type="checkbox"></td><td>Settings → Add a user (name, email, role, temporary password)</td><td>"User created". Shows in the list as Active.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Add that user to the project's Team tab</td><td>They can now see the project.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Disable the user, try to sign in</td><td>"Your account is disabled. Please contact your admin."</td></tr>
+  <tr><td><input type="checkbox"></td><td>Enable the user, sign in again</td><td>Works.</td></tr>
+</table>
+
+<h3>G. Phone</h3>
+<table>
+  <tr><td><input type="checkbox"></td><td>Open the site on a phone</td><td>Bottom menu bar; forms fit the screen; photo upload opens the camera or gallery.</td></tr>
+</table>
+
+<h2 id="admin">8. Admin tasks</h2>
+<ul>
+  <li><b>Add a user:</b> Settings → Add a user → give them the email and temporary password; ask them to change it. Then add them to projects (Team tab).</li>
+  <li><b>Change a role:</b> Settings → pick a role → Save.</li>
+  <li><b>Disable / enable:</b> Settings → Disable or Enable next to the user. Takes effect on their next click.</li>
+  <li><b>Fresh demo data:</b> Settings → Add sample project. Archive it when finished.</li>
+  <li><b>Clean up after a demo:</b> archive the demo copy; delete test tasks (Delete button on the task) and test BOQ items if you added them to a real project.</li>
+</ul>
+
+<h2 id="trouble">9. Troubleshooting</h2>
+<table>
+  <tr><th>Problem</th><th>Fix</th></tr>
+  <tr><td>First page is slow (3–5 seconds)</td><td>The server was idle. Open the dashboard a few minutes before the demo; later pages are fast.</td></tr>
+  <tr><td>A user sees no projects</td><td>Add them under the project's Team tab.</td></tr>
+  <tr><td>"A user with this email address has already been registered"</td><td>That email already has a login. Use another email, or ask the admin to remove the old login in Supabase (Authentication → Users).</td></tr>
+  <tr><td>No Approve button</td><td>You may be the author and not an admin, or your role cannot approve that item.</td></tr>
+  <tr><td>BOQ item not listed when submitting a site update</td><td>Only <b>approved</b> BOQ items are listed. Approve the draft first.</td></tr>
+  <tr><td>Button seems stuck after saving</td><td>Wait a few seconds; it releases automatically. Do not click twice.</td></tr>
+  <tr><td>"Your account is disabled"</td><td>An admin disabled the account. Ask them to Enable it.</td></tr>
+  <tr><td>Page says something went wrong</td><td>Refresh. If it persists, note the page and time and tell the developer.</td></tr>
+</table>
+
+<h2 id="limits">10. What is not included yet (be upfront if asked)</h2>
+<ul>
+  <li>Comments on records (the data structure exists, the screen is not built).</li>
+  <li>Real PDF files: PDFs are print-friendly pages, saved with the browser's "Save as PDF".</li>
+  <li>Automatic request-for-quotation and quote comparison.</li>
+  <li>Native mobile apps and offline mode (it is a mobile-friendly website, internet required).</li>
+  <li>Accounting integration, client and vendor portals, task dependencies (Gantt).</li>
+</ul>
+
+<p class="sub" style="margin-top:40px">Tip: open this file in a browser and use Print → Save as PDF to share a copy.</p>
+</body>
+</html>
