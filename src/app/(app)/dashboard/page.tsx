@@ -13,13 +13,15 @@ export default async function Dashboard() {
   const ctx = await getCtx();
   const { supabase, profile } = ctx;
   const showMoney = can(profile.role, "viewFinance");
-  const [{ data: projects }, sum, fin, { data: updates }, pr, rq, ex] = await Promise.all([
+  const [{ data: projects }, sum, fin, { data: updates }, pr, rq, ex, { data: exp }, { data: rec }] = await Promise.all([
     supabase.from("projects").select("*").neq("status", "archived").order("created_at", { ascending: false }),
     summaries(ctx), financials(ctx),
     supabase.from("progress_reports").select("id, summary, status, created_at, report_date, project_id, projects(name)").order("created_at", { ascending: false }).limit(5),
     supabase.from("progress_reports").select("id", { count: "exact", head: true }).eq("status", "pending"),
     supabase.from("material_requests").select("id", { count: "exact", head: true }).eq("status", "pending"),
     supabase.from("expenses").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    showMoney ? supabase.from("expenses").select("amount, expense_date").eq("status", "approved") : Promise.resolve({ data: null }),
+    showMoney ? supabase.from("goods_receipt_items").select("accepted_qty, po_items(rate), goods_receipts(receipt_date)") : Promise.resolve({ data: null }),
   ]);
   const list: Row[] = projects ?? [];
   const active = list.filter((p) => p.status === "active");
@@ -36,10 +38,6 @@ export default async function Dashboard() {
     const months = Array.from({ length: MONTHS }, (_, i) => new Date(now.getFullYear(), now.getMonth() - (MONTHS - 1 - i), 1));
     const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}`;
     const actual = new Map<string, number>(); const plan = new Map<string, number>();
-    const [{ data: exp }, { data: rec }] = await Promise.all([
-      supabase.from("expenses").select("amount, expense_date").eq("status", "approved"),
-      supabase.from("goods_receipt_items").select("accepted_qty, po_items(rate), goods_receipts(receipt_date)"),
-    ]);
     (exp ?? []).forEach((e) => { const k = key(new Date(e.expense_date)); actual.set(k, (actual.get(k) ?? 0) + num(e.amount)); });
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (rec ?? []).forEach((r: any) => { const d = r.goods_receipts?.receipt_date; if (!d) return; const k = key(new Date(d)); actual.set(k, (actual.get(k) ?? 0) + num(r.accepted_qty) * num(r.po_items?.rate)); });
