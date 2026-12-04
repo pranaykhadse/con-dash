@@ -7,7 +7,7 @@ Dashboard, Projects, BOQ & budget, Tasks, Site progress, Purchase & materials, E
 
 1. **Create a Supabase project** (supabase.com). Under *Authentication → Providers → Email*, turn **off "Confirm email"** for demos.
 2. **Run the SQL** in the SQL editor, in order: `supabase/migrations/0001_schema.sql`, `0002_demo_seed.sql`, `0003_storage.sql`
-   (or `supabase db push` with the CLI).
+   (or `supabase db push` with the CLI), then `0004_performance.sql` and `0005_disabled_users.sql`.
 3. `copy .env.example .env.local` and fill in the URL, anon key and service-role key (Settings → API).
 4. `npm install` then `npm run dev` → http://localhost:3000
 5. **Sign up.** You get a new organisation, you become its admin, and a fully populated sample project
@@ -42,12 +42,14 @@ Keep the **demo environment as its own Supabase project**, separate from real cu
 
 - Database: migrations were executed against an embedded Postgres, covering the seed data (25 BOQ items, 20 tasks, 10 POs, 15 site updates, 20 expenses, 30 materials, 5 vendors),
   cross-organisation isolation, role restrictions, self-approval block, BOQ progress rollup, stock guard, PO status transitions.
-- App: type-checks and builds; login/redirect smoke-tested. **Not yet exercised end to end against a live Supabase project** — do a click-through first (step 5 above) and report anything off.
+- App: exercised end to end on the live site (BOQ, tasks, site updates, procurement chain, expenses, documents, reports, exports, users, roles, disabled users). `node scripts/rls-check.mjs` re-checks permissions against your Supabase project.
+- Run `0004_performance.sql` (indexes) and `0005_disabled_users.sql` (disabled-user lockout) after the first three migrations.
+- Demo and test steps for presenters: `docs/conDash-Demo-and-Test-Guide.html`.
 
 ## Not in V1 (by design)
 
 Comments UI (table + RLS exist), automatic RFQ / quotation comparison (check what is reusable from Parnika), native apps, offline sync, accounting,
-Gantt dependencies, client/vendor portals, per-user "disabled" enforcement at login (flag exists on profiles).
+Gantt dependencies, client/vendor portals.
 
 ## Structure
 
