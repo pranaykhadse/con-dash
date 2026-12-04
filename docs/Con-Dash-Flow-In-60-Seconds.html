@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Con Dash – Flow in 60 seconds</title>
+<style>
+  :root { --amber:#b45309; --ink:#0f172a; --mut:#475569; --line:#cbd5e1; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); max-width: 800px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 27px; margin: 0 0 2px; } h1 span { color: var(--amber); }
+  h2 { font-size: 16px; margin: 20px 0 6px; color: var(--amber); }
+  .sub { color: var(--mut); margin: 0 0 12px; }
+  .flow { margin: 10px 0; }
+  .row { display: flex; gap: 12px; align-items: stretch; }
+  .num { flex: none; width: 34px; background: var(--amber); color: #fff; font-weight: 700; display: grid; place-items: center; border-radius: 8px; }
+  .card { flex: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  .card b { display: block; }
+  .arrow { text-align: center; color: var(--amber); font-size: 18px; line-height: 1; margin: 3px 0 3px 0; padding-left: 0; }
+  .auto { background: #ecfdf5; border-color: #6ee7b7; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); width: 26%; }
+  .box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 9px 14px; margin: 14px 0; font-size: 15px; }
+  ol, ul { padding-left: 20px; margin: 4px 0; } li { margin: 3px 0; }
+  @media print { body { padding: 0; } .row, .box, table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<h1>Con <span>Dash</span> – Flow in 60 seconds</h1>
+<p class="sub">A job is planned, work is done on site, materials are bought, money is tracked, and the owner sees it all live.</p>
+
+<div class="flow">
+  <div class="row"><div class="num">1</div><div class="card"><b>PLAN</b>Create project → add BOQ items (draft) → approve → add tasks</div></div>
+  <div class="arrow">▼</div>
+  <div class="row"><div class="num">2</div><div class="card"><b>SITE WORK</b>Site engineer submits a daily update (photo + quantities done)</div></div>
+  <div class="arrow">▼</div>
+  <div class="row"><div class="num">3</div><div class="card"><b>APPROVE</b>Manager or admin clicks Approve</div></div>
+  <div class="arrow">▼</div>
+  <div class="row"><div class="num">4</div><div class="card auto"><b>AUTOMATIC</b>BOQ progress ↑ → task moves ↑ → project % ↑ → dashboard ↑</div></div>
+  <div class="arrow">▼</div>
+  <div class="row"><div class="num">5</div><div class="card"><b>MATERIALS</b>Request → Approve → PO → Delivery (partial OK) → Stock → Issue to work</div></div>
+  <div class="arrow">▼</div>
+  <div class="row"><div class="num">6</div><div class="card"><b>MONEY</b>Expense → Approve → Budget vs actual (actual + committed + available)</div></div>
+  <div class="arrow">▼</div>
+  <div class="row"><div class="num">7</div><div class="card"><b>CONTROL</b>Documents with versions · Activity history · Reports to Excel</div></div>
+</div>
+
+<h2>Who does what</h2>
+<table>
+  <tr><th>Site engineer</th><td>Reports from site and requests material. Approves nothing.</td></tr>
+  <tr><th>Project manager / Admin</th><td>Approves updates, requests and expenses.</td></tr>
+  <tr><th>Purchase team</th><td>Raises POs and records deliveries.</td></tr>
+  <tr><th>Finance</th><td>Approves expenses and checks reports.</td></tr>
+  <tr><th>Admin</th><td>Also adds and disables users.</td></tr>
+</table>
+
+<h2>The three things to show live</h2>
+<ol>
+  <li><b>Phone → laptop:</b> Tushar submits an update, Pranay approves, progress rises everywhere.</li>
+  <li><b>Purchasing chain:</b> request → PO → part delivery → stock. Over-receiving is rejected.</li>
+  <li><b>Budget:</b> an approved expense shows up in budget vs actual.</li>
+</ol>
+
+<div class="box"><b>Remember:</b> <i>"Enter it once, approve it once, and every number updates."</i></div>
+
+<h2>Before you start</h2>
+<ul>
+  <li>Log in as Pranay (laptop) and Tushar (phone). Ask Pranay for the passwords.</li>
+  <li>Settings → <b>Add sample project</b> for a fresh copy, and archive it afterwards.</li>
+  <li>Make sure Tushar is on that project's <b>Team</b> tab.</li>
+  <li>Live site: <b>https://con-dash.netlify.app</b></li>
+</ul>
+
+</body>
+</html>
