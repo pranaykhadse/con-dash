@@ -18,7 +18,7 @@ export function Sidebar({ items }: { items: NavItem[] }) {
         const Icon = ICONS[i.icon as keyof typeof ICONS] ?? LayoutDashboard;
         const on = active(path, i.href);
         return (
-          <Link key={i.href} href={i.href}
+          <Link key={i.href} href={i.href} prefetch={["/reports", "/settings"].includes(i.href) ? undefined : true}
             className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium ${on ? "bg-amber-600 text-white" : "text-slate-300 hover:bg-slate-800 hover:text-white"}`}>
             <Icon size={18} />
             <span className="flex-1">{i.label}</span>
@@ -91,7 +91,7 @@ export function ProjectTabs({ id }: { id: string }) {
         const href = base + p;
         const on = p === "" ? path === base : path === href || path.startsWith(href + "/");
         return (
-          <Link key={p} href={href} className={`whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium ${on ? "border-amber-600 text-amber-700" : "border-transparent text-slate-500 hover:text-slate-800"}`}>{l}</Link>
+          <Link key={p} href={href} prefetch={["/team", "/activity", "/documents"].includes(p) ? undefined : true} className={`whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium ${on ? "border-amber-600 text-amber-700" : "border-transparent text-slate-500 hover:text-slate-800"}`}>{l}</Link>
         );
       })}
     </nav>
