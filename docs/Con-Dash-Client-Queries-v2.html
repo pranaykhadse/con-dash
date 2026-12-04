@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Con Dash – Client Queries (v2)</title>
+<style>
+  :root { --amber:#b45309; --ink:#0f172a; --mut:#475569; --line:#cbd5e1; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); max-width: 880px; margin: 0 auto; padding: 26px 24px 50px; }
+  h1 { font-size: 27px; margin: 0 0 3px; } h1 span { color: var(--amber); }
+  h2 { font-size: 17px; margin: 24px 0 3px; padding-top: 10px; border-top: 2px solid var(--line); break-after: avoid; }
+  .sub { color: var(--mut); margin: 0 0 10px; }
+  .hook { color: var(--mut); font-size: 12.5px; margin: 0 0 4px; }
+  ol { padding-left: 24px; margin: 5px 0; } li { margin: 6px 0; break-inside: avoid; }
+  li .ask { display: block; color: var(--mut); font-size: 12.5px; }
+  .box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 9px 14px; margin: 10px 0; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); } td.w { height: 32px; }
+  .g { background: #ecfdf5; } .r { background: #fef2f2; }
+  .lines div { border-bottom: 1px solid var(--line); height: 26px; }
+  @media print { body { padding: 0; font-size: 12.3px; } .pb { break-before: page; } }
+</style>
+</head>
+<body>
+
+<h1>Con <span>Dash</span> – Client Queries (v2)</h1>
+<p class="sub">Sharper than the first list: questions tied to what the client has just seen in the demo, and to the decisions that decide whether they buy. Pick the questions that fit the conversation. Write their exact words.</p>
+
+<table>
+  <tr><th style="width:20%">Client / company</th><td class="w"></td><th style="width:12%">Date</th><td class="w"></td></tr>
+  <tr><th>Attendees (role)</th><td class="w" colspan="3"></td></tr>
+</table>
+
+<div class="box"><b>If you only have 10 minutes, ask these five.</b>
+  <ol style="margin:4px 0">
+    <li>What is the biggest cost or delay problem on your current projects?</li>
+    <li>How do you know today whether a project is within budget? How late is that information?</li>
+    <li>Who would use this every day, and on what device?</li>
+    <li>What would have to be true for you to start a pilot on one live project this month?</li>
+    <li>Who else decides, and what do they need to see?</li>
+  </ol>
+</div>
+
+<h2>1. Qualify: is this the right client?</h2>
+<p class="hook">Size, type of work and fit.</p>
+<ol>
+  <li>How many projects do you run at the same time, and what is a typical contract value and duration?</li>
+  <li>Do you do interiors, civil work, or both? Do you work for end clients, developers or other contractors?</li>
+  <li>How many people would need a login: owners, managers, site engineers, purchase, accounts?</li>
+  <li>What do you use today for projects, purchases and expenses (Excel, WhatsApp, Tally, another tool)?</li>
+</ol>
+
+<h2>2. Follow up on the demo: progress and BOQ</h2>
+<p class="hook">What they saw: a BOQ with estimate vs client rate, margin, and progress that moves only on approved site work.</p>
+<ol>
+  <li>How do you prepare your BOQ today, and how long does it take? Do you reuse old BOQs?
+    <span class="ask">Listen for: Excel templates, rate libraries, who owns the estimate.</span></li>
+  <li>Do you track your margin per project while it is running, or only at the end?</li>
+  <li>How do you measure progress today: by percentage guess, by measured quantities, by billing milestones?</li>
+  <li>Do you bill the client by measurement or by stage? Would you want a running bill built from approved quantities?</li>
+  <li>Do your BOQs need columns we did not show (labour/material split, GST, brand, specification)?</li>
+</ol>
+
+<h2>3. Follow up on the demo: site updates and approvals</h2>
+<p class="hook">What they saw: an engineer's update with a photo and quantities, then a one-click approval.</p>
+<ol>
+  <li>How do your site engineers report today, and how many hours or days before the office sees it?</li>
+  <li>Would your engineers report from a phone every day? What would stop them: signal, language, time, habit?</li>
+  <li>Who approves site work in your company? Is it one person, or different people for different trades?</li>
+  <li>Do you need approval limits by amount, for example the owner approves anything above a set value?</li>
+  <li>Do you need the client to see or sign off site progress and photos?</li>
+</ol>
+
+<h2>4. Follow up on the demo: purchasing and stock</h2>
+<p class="hook">What they saw: request, approval, PO, partial delivery with a damaged item, stock, issue to work, and refusal of over-receiving.</p>
+<ol>
+  <li>Walk me through a material from "needed" to "on site" today. Where do orders get lost or delayed?</li>
+  <li>How often do deliveries arrive partial, damaged or wrong? How do you record that now?</li>
+  <li>Do you collect several quotes and compare them before ordering? How important is quote comparison to you?
+    <span class="ask">Note: not built yet. Record how important it is.</span></li>
+  <li>Do you keep stock at each site, in a central store, or both? Who issues material to the work?</li>
+  <li>Have you had material go missing or get over-ordered? What did it cost?</li>
+</ol>
+
+<h2>5. Follow up on the demo: money and cost control</h2>
+<p class="hook">What they saw: budget, actual, committed (ordered but not delivered) and available, updating as approvals happen.</p>
+<ol>
+  <li>When do you find out a project is going over budget today? Days, weeks, after the invoice?</li>
+  <li>Does the idea of "committed cost" (promised but not yet delivered) match how you think about money?</li>
+  <li>Who approves expenses, and how do you collect receipts today?</li>
+  <li>What else do you track that we did not show: retention, advances, labour contractor payments, client payments received?</li>
+  <li>What reports go to the owner or the client every week or month? Can we see a sample?</li>
+</ol>
+
+<h2 class="pb">6. Roles, control and trust</h2>
+<p class="hook">What they saw: five roles, engineers cannot approve their own work, a disabled user is locked out, and an activity history of who did what.</p>
+<ol>
+  <li>Do these five roles match your company? Which would you add: supervisor, accountant, client, vendor?</li>
+  <li>Who should see money (rates, budgets, expenses) and who should not?</li>
+  <li>Have you had a dispute or loss because it was unclear who changed or approved something? How valuable is a full history?</li>
+  <li>Do you need an extra security step, such as approval by the owner for deleting or editing approved records?</li>
+  <li>What are your rules for data: where it must be stored, who may export it, backups?</li>
+</ol>
+
+<h2>7. Getting started: pilot readiness</h2>
+<ol>
+  <li>Which live project could be the pilot, and what is its size and start date?</li>
+  <li>Who would be the day-to-day admin on your side?</li>
+  <li>What data should we load before the pilot: BOQ, vendor list, material list, team members?</li>
+  <li>How should training happen: a live session, short videos, a written guide, on-site help?</li>
+  <li>What would a successful pilot look like after 4 weeks? Which two numbers or behaviours would prove it?</li>
+</ol>
+
+<h2>8. Devices, connectivity and speed</h2>
+<ol>
+  <li>What phones do your site teams use, and is mobile data reliable at your sites?
+    <span class="ask">Listen for: if poor signal is common, ask how important offline work is. It is not built yet.</span></li>
+  <li>Is a website on the phone acceptable, or do you need an app-store app?</li>
+  <li>Is the speed acceptable for your team? Pages normally open in 1 to 2 seconds.</li>
+  <li>Which languages do the site teams work in?</li>
+</ol>
+
+<h2>9. Priorities and gaps</h2>
+<p class="hook">Mark each as Must-have / Nice-to-have / Not needed. Do not promise dates.</p>
+<table>
+  <tr><th>Capability</th><th style="width:15%">Status today</th><th style="width:20%">Their priority</th><th>Their words</th></tr>
+  <tr><td>Comments and discussion on records</td><td>Not built</td><td class="w"></td><td></td></tr>
+  <tr><td>Real PDF reports and POs with letterhead</td><td>Print to PDF only</td><td class="w"></td><td></td></tr>
+  <tr><td>Quote requests and comparison</td><td>Not built</td><td class="w"></td><td></td></tr>
+  <tr><td>Task dependencies and Gantt</td><td>Not built</td><td class="w"></td><td></td></tr>
+  <tr><td>Client portal (progress, photos, sign-off)</td><td>Not built</td><td class="w"></td><td></td></tr>
+  <tr><td>Running bills from approved quantities</td><td>Not built</td><td class="w"></td><td></td></tr>
+  <tr><td>Accounting link (Tally, Zoho)</td><td>Not built</td><td class="w"></td><td></td></tr>
+  <tr><td>WhatsApp / email alerts</td><td>Not built</td><td class="w"></td><td></td></tr>
+  <tr><td>Offline mode and native app</td><td>Not built</td><td class="w"></td><td></td></tr>
+  <tr><td>Labour attendance and wages</td><td>Not built</td><td class="w"></td><td></td></tr>
+</table>
+
+<h2>10. Decision and commercials</h2>
+<ol>
+  <li>Who makes the final decision, and who else must see this first?</li>
+  <li>What is your timeline: when do you want to start, and what is driving that date?</li>
+  <li>How do you prefer to pay: per user, per project, a fixed monthly fee, a one-time cost?</li>
+  <li>What budget range have you set aside for a system like this?</li>
+  <li>Which other tools are you looking at, and what do you like or dislike about them?</li>
+  <li>What would make this a clear yes? What would make it a no?</li>
+</ol>
+
+<h2>Signals to note</h2>
+<table>
+  <tr><th class="g" style="width:50%">Good signs</th><th class="r">Warning signs</th></tr>
+  <tr>
+    <td>They describe a specific recent cost or delay problem.<br>They name a pilot project and a start date.<br>An owner or decision maker is in the room.<br>They ask about training and data loading.</td>
+    <td>No clear pain, only "looks nice".<br>Nobody owns the system day to day.<br>Most needs sit in the not-built list.<br>Poor signal at sites and offline work is a must.</td>
+  </tr>
+</table>
+
+<h2 class="pb">Notes and next steps</h2>
+<table>
+  <tr><th style="width:50%">What they liked</th><th>Concerns / objections</th></tr>
+  <tr><td class="w" style="height:110px"></td><td></td></tr>
+  <tr><th>Must-have requirements</th><th>Pilot project and date</th></tr>
+  <tr><td class="w" style="height:110px"></td><td></td></tr>
+  <tr><th>Follow-up actions (who, by when)</th><th>Decision maker and timeline</th></tr>
+  <tr><td class="w" style="height:110px"></td><td></td></tr>
+</table>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+
+</body>
+</html>
