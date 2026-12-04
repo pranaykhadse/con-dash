@@ -40,7 +40,7 @@ export async function Procurement({ projectId, back }: { projectId?: string; bac
                 <td className="td">{fdate(r.needed_by)}</td><td className="td"><Badge s={r.status} /></td>
                 <td className="td">
                   <div className="flex gap-1">
-                    {r.status === "pending" && approve && r.created_by !== user.id && (["approved", "rejected"] as const).map((s) => (
+                    {r.status === "pending" && approve && (r.created_by !== user.id || profile.role === "admin") && (["approved", "rejected"] as const).map((s) => (
                       <form key={s} action={decideRequest}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value={s} /><input type="hidden" name="back" value={back} /><button className={`btn btn-sm ${s === "approved" ? "btn-primary" : "btn-danger"}`}>{s === "approved" ? "Approve" : "Reject"}</button></form>
                     ))}
                     {r.status === "approved" && mkPO && <Link className="btn btn-sm btn-primary" href={`/purchases/new?project=${r.project_id}&request=${r.id}`}>Create PO</Link>}

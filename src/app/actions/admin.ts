@@ -15,12 +15,27 @@ export async function inviteUser(fd: FormData) {
   if (password.length < 8) flash(here, "error", "Temporary password must be at least 8 characters");
   const admin = createAdminClient();
   // app_metadata can only be written with the service role, so users cannot pick their own org or role.
-  const { error } = await admin.auth.admin.createUser({
-    email: str(fd, "email"), password, email_confirm: true,
-    user_metadata: { full_name: str(fd, "full_name") },
-    app_metadata: { org_id: profile.org_id, role: str(fd, "role") },
+  const role = str(fd, "role");
+  const full_name = str(fd, "full_name");
+  const email = str(fd, "email");
+  const { data, error } = await admin.auth.admin.createUser({
+    email, password, email_confirm: true,
+    user_metadata: { full_name },
+    app_metadata: { org_id: profile.org_id, role },
   });
   check(error, here);
+  // Supabase applies app_metadata after the sign-up trigger has run, so the trigger gives the new user
+  // their own organisation. Remove it and attach the user to this organisation instead.
+  const uid = data.user!.id;
+  const { data: auto } = await admin.from("profiles").select("org_id").eq("id", uid).maybeSingle();
+  if (auto && auto.org_id !== profile.org_id) {
+    await admin.from("organisations").delete().eq("id", auto.org_id); // cascades the auto-created profile and sample project
+  }
+  const { error: pe } = await admin.from("profiles").upsert({ id: uid, org_id: profile.org_id, full_name, email, role });
+  if (pe) {
+    await admin.auth.admin.deleteUser(uid);
+    flash(here, "error", pe.message);
+  }
   flash(here, "ok", "User created. Share the email and temporary password with them.");
 }
 

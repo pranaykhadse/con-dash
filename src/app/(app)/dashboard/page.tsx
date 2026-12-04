@@ -27,7 +27,7 @@ export default async function Dashboard() {
   const totalValue = active.reduce((s, p) => s + num(p.contract_value), 0);
   const overdue = active.reduce((s, p) => s + num(sum.get(p.id)?.tasks_overdue), 0);
   const overdueProjects = active.filter((p) => num(sum.get(p.id)?.tasks_overdue) > 0).length;
-  const approvals = (pr.count ?? 0) + (rq.count ?? 0) + (ex.count ?? 0);
+  const approvals = (can(profile.role, "approveRequests") ? (pr.count ?? 0) + (rq.count ?? 0) : 0) + (can(profile.role, "approveExpense") ? (ex.count ?? 0) : 0);
 
   // Monthly planned (budget spread over project duration) vs actual (approved expenses + accepted deliveries)
   let chart: { label: string; a: number; b: number }[] = [];

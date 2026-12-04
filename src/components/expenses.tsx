@@ -51,7 +51,7 @@ export async function ExpenseList({ projectId, back }: { projectId?: string; bac
             <td className="td text-slate-500">{names.get(e.created_by) ?? "—"}</td>
             <td className="td font-medium">{inr(e.amount)}</td><td className="td"><Badge s={e.status} /></td>
             <td className="td">
-              {e.status === "pending" && approver && e.created_by !== user.id && (
+              {e.status === "pending" && approver && (e.created_by !== user.id || profile.role === "admin") && (
                 <div className="flex gap-1">{(["approved", "rejected"] as const).map((s) => (
                   <form key={s} action={decideExpense}><input type="hidden" name="id" value={e.id} /><input type="hidden" name="status" value={s} /><input type="hidden" name="back" value={back} /><button className={`btn btn-sm ${s === "approved" ? "btn-primary" : "btn-danger"}`}>{s === "approved" ? "Approve" : "Reject"}</button></form>
                 ))}</div>
