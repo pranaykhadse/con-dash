@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { signup } from "@/app/actions/auth";
+import { SubmitButton } from "@/components/client";
 
 export default function SignupPage() {
   return (
@@ -12,7 +13,7 @@ export default function SignupPage() {
       <div><label className="label" htmlFor="full_name">Your name</label><input id="full_name" name="full_name" required className="input" /></div>
       <div><label className="label" htmlFor="email">Work email</label><input id="email" name="email" type="email" required className="input" /></div>
       <div><label className="label" htmlFor="password">Password</label><input id="password" name="password" type="password" minLength={8} required className="input" /></div>
-      <button className="btn btn-primary w-full">Create workspace</button>
+      <SubmitButton pendingText="Creating workspace…">Create workspace</SubmitButton>
       <p className="text-center text-sm text-slate-500">Already have an account? <Link href="/login" className="font-medium text-amber-700">Sign in</Link></p>
     </form>
   );

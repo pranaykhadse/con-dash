@@ -2,7 +2,8 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Plus, Printer, X } from "lucide-react";
+import { useFormStatus } from "react-dom";
+import { Loader2, Plus, Printer, X } from "lucide-react";
 
 function FlashInner() {
   const sp = useSearchParams();
@@ -135,4 +136,14 @@ function PendingFormsInner() {
 }
 export function PendingForms() {
   return <Suspense><PendingFormsInner /></Suspense>;
+}
+
+/** Submit button that shows a spinner and a "working" label while its form's action is running. */
+export function SubmitButton({ children, pendingText, className = "btn btn-primary w-full" }: { children: React.ReactNode; pendingText: string; className?: string }) {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" disabled={pending} aria-busy={pending} className={className}>
+      {pending ? <><Loader2 size={16} className="animate-spin" /> {pendingText}</> : children}
+    </button>
+  );
 }
