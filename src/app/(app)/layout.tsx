@@ -34,7 +34,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <aside className="hidden w-60 shrink-0 flex-col bg-slate-900 p-4 lg:flex">
         <div className="mb-6 flex items-center gap-2 px-2 text-white">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-amber-600"><HardHat size={18} /></span>
-          <span className="text-lg font-semibold tracking-tight">conDash</span>
+          <span className="text-lg font-semibold tracking-tight">Con Dash</span>
         </div>
         <Suspense fallback={<Sidebar items={items} />}><WithBadges items={items} badges={badges} view="side" /></Suspense>
         <div className="mt-auto rounded-lg bg-slate-800 p-3 text-xs text-slate-300">
@@ -45,7 +45,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </aside>
       <div className="min-w-0 flex-1">
         <header className="no-print sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-2 backdrop-blur lg:px-8">
-          <div className="flex items-center gap-2 lg:hidden"><span className="grid h-7 w-7 place-items-center rounded-lg bg-amber-600 text-white"><HardHat size={16} /></span><b>conDash</b></div>
+          <div className="flex items-center gap-2 lg:hidden"><span className="grid h-7 w-7 place-items-center rounded-lg bg-amber-600 text-white"><HardHat size={16} /></span><b>Con Dash</b></div>
           <p className="hidden text-sm text-slate-500 lg:block">Good day, {profile.full_name.split(" ")[0]}</p>
           <div className="flex items-center gap-1">
             <Suspense fallback={<Bell_ count={0} />}><WithBadges items={items} badges={badges} view="bell" /></Suspense>

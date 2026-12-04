@@ -6,7 +6,7 @@ export default function LoginPage() {
     <form action={login} className="space-y-4">
       <div>
         <h1 className="h-page">Sign in</h1>
-        <p className="mt-1 text-sm text-slate-500">Welcome back to conDash.</p>
+        <p className="mt-1 text-sm text-slate-500">Welcome back to Con Dash.</p>
       </div>
       <div><label className="label" htmlFor="email">Email</label><input id="email" name="email" type="email" required autoComplete="email" className="input" /></div>
       <div><label className="label" htmlFor="password">Password</label><input id="password" name="password" type="password" required autoComplete="current-password" className="input" /></div>

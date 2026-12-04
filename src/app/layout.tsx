@@ -5,7 +5,7 @@ import "./globals.css";
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "conDash — Construction & Interior Project Management",
+  title: "Con Dash — Construction & Interior Project Management",
   description: "BOQ, daily site progress, purchases, materials and costs in one place.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#d97706" };
