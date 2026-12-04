@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Con Dash – Test Steps</title>
+<style>
+  :root { --amber:#b45309; --ink:#0f172a; --mut:#475569; --line:#cbd5e1; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { font: 13.5px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); max-width: 880px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 27px; margin: 0 0 2px; } h1 span { color: var(--amber); }
+  h2 { font-size: 16px; margin: 20px 0 4px; color: var(--amber); break-after: avoid; }
+  .sub { color: var(--mut); margin: 0 0 10px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 12.5px; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); } td:first-child { width: 4%; text-align: center; font-weight: 600; }
+  tr { break-inside: avoid; }
+  .box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+  code, pre { background: #f1f5f9; border-radius: 4px; font-size: 12.5px; } code { padding: 1px 4px; } pre { padding: 8px 12px; }
+  ul { padding-left: 20px; margin: 4px 0; }
+  @media print { body { padding: 0; font-size: 12px; } }
+</style>
+</head>
+<body>
+
+<h1>Con <span>Dash</span> – Test Steps</h1>
+<p class="sub">The exact steps used to test the live app (https://con-dash.netlify.app). About 30 minutes.</p>
+
+<div class="box">Use a fresh sample copy (<b>Settings → Add sample project</b>) so real data is untouched. Name test records starting with "QA" so they are easy to find and delete later.</div>
+
+<h2>A. As Admin (Pranay)</h2>
+<table>
+  <tr><th>#</th><th style="width:20%">Where</th><th>Do this</th><th style="width:34%">Expect</th></tr>
+  <tr><td>1</td><td>Project → <b>BOQ</b></td><td>Add item: category Plumbing, unit nos, name "QA tap set", qty 10, est rate 1500, client rate 2000</td><td>"BOQ item added (draft)". Row appears. Click <b>Approve draft item</b></td></tr>
+  <tr><td>2</td><td>Project → <b>Tasks</b></td><td>Add task "QA task", dates in the future</td><td>Task shows on the board</td></tr>
+  <tr><td>3</td><td>Project → <b>Site Updates</b> → new</td><td>Summary "QA update", workers 7, hours 8, Submit</td><td>"Update submitted for approval"</td></tr>
+  <tr><td>4</td><td><b>Purchases → New request</b></td><td>Pick project, material Adhesive, qty 5, note "QA request", Submit</td><td>Request created (MR-number)</td></tr>
+  <tr><td>5</td><td><b>Approvals</b></td><td>Approve the QA site update, then the QA request</td><td>"Approved…" and "Request approved. The purchase team can now raise a PO."</td></tr>
+  <tr><td>6</td><td><b>Purchases → New purchase order</b></td><td>Pick project, vendor, Adhesive, qty 5, rate 100</td><td>PO created (PO-number), status <b>Ordered</b></td></tr>
+  <tr><td>7</td><td>On that PO → <b>Record delivery</b></td><td>Receive <b>6</b></td><td><b>Rejected:</b> "You cannot receive more than was ordered"</td></tr>
+  <tr><td>8</td><td>Same form</td><td>Receive <b>3</b></td><td>Status <b>Partially received</b>; received 3, pending 2</td></tr>
+  <tr><td>9</td><td>Same form (wait for the page to finish saving first)</td><td>Receive <b>2</b></td><td>Status <b>Received</b>; pending 0</td></tr>
+  <tr><td>10</td><td>Project → <b>Expenses</b></td><td>Add: Transport, ₹4,321, description "QA expense"</td><td>Appears as pending</td></tr>
+  <tr><td>11</td><td>Same row</td><td>Click <b>Approve</b></td><td>"Expense approved"; status Approved</td></tr>
+  <tr><td>12</td><td>Project → <b>Documents</b></td><td>Upload a small text file named <code>qa-plan.txt</code></td><td>"Document uploaded"</td></tr>
+  <tr><td>13</td><td><b>Reports</b></td><td>Open it, download the four Excel files</td><td>Table shows budget, actual, committed; all four download</td></tr>
+  <tr><td>14</td><td>Project → <b>Activity History</b></td><td>Open</td><td>Your QA actions are listed</td></tr>
+  <tr><td>15</td><td><b>Dashboard</b></td><td>Open</td><td>Charts load; approvals count is correct</td></tr>
+</table>
+
+<h2>B. As Site engineer (Tushar, on a phone)</h2>
+<table>
+  <tr><th>#</th><th>Do this</th><th style="width:44%">Expect</th></tr>
+  <tr><td>16</td><td>Open the menu</td><td>No Reports or Settings</td></tr>
+  <tr><td>17</td><td>Type <code>/reports</code> or <code>/settings</code> in the address bar</td><td>Sent back to the dashboard</td></tr>
+  <tr><td>18</td><td>Open Approvals</td><td>Pending items shown, <b>no Approve buttons</b></td></tr>
+  <tr><td>19</td><td>Submit a site update</td><td>"Update submitted for approval"</td></tr>
+</table>
+
+<h2>C. Users</h2>
+<table>
+  <tr><th>#</th><th>Do this</th><th style="width:44%">Expect</th></tr>
+  <tr><td>20</td><td>Settings → Add a user (name, email, role, temporary password)</td><td>"User created"; listed as Active</td></tr>
+  <tr><td>21</td><td>Project → Team → add that user</td><td>They now see the project</td></tr>
+  <tr><td>22</td><td>Settings → <b>Disable</b> them, then try to sign in as them</td><td>"Your account is disabled. Please contact your admin."</td></tr>
+  <tr><td>23</td><td>Settings → <b>Enable</b>, sign in again</td><td>Works</td></tr>
+</table>
+
+<h2>D. Permissions check against the database</h2>
+<pre>cd C:\Users\HP\Desktop\conDash
+node scripts/rls-check.mjs</pre>
+<p>Expect every line to say PASS and "All checks passed."</p>
+
+<h2>E. Clean up</h2>
+<ul>
+  <li>Delete the QA task, archive the sample copy, and remove any test user.</li>
+  <li>Anything named "QA…" is test data, so it is safe to remove.</li>
+</ul>
+
+<div class="box"><b>Two tips:</b> after saving a form, wait for the page to finish before submitting again. A second click while it is saving is ignored on purpose. A new user sees nothing until they are added to the project's <b>Team</b> tab.</div>
+
+</body>
+</html>
