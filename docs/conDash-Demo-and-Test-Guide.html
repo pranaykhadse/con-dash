@@ -59,7 +59,7 @@
   <tr><td>Live address</td><td><code>https://con-dash.netlify.app</code> (works on laptop and phone browsers)</td></tr>
   <tr><td>Admin account</td><td>Pranay Khadse, <code>pranay.handysolver@gmail.com</code> (password held by Pranay)</td></tr>
   <tr><td>Site engineer account</td><td>Tushar Bali, <code>tushar.handysolver@gmail.com</code> (password set by Pranay when the user was created)</td></tr>
-  <tr><td>Sample project</td><td>"Corporate Office Fit-out", Gurugram, client Apex Consulting Pvt Ltd (fictional), contract value ₹50 lakh, estimate ₹40 lakh. 25 BOQ items, 20 tasks, 5 vendors, 30 materials, 10 purchase orders, 20 expenses, 15 site updates, 11 documents, about 46% complete.</td></tr>
+  <tr><td>Demo project</td><td>"Sunrise Heights – 3BHK Interiors", Baner, Pune, client "Mehta Family (demo client)", contract ₹14.5 lakh. Details in section 3.</td></tr>
 </table>
 <p>Passwords are not written in this file on purpose. Ask Pranay for them, and change them after the demo.</p>
 
@@ -75,62 +75,76 @@
 <div class="box">A non-admin user only sees a project after an admin adds them under that project's <b>Team</b> tab. If a new user sees an empty dashboard, this is why.</div>
 
 <h2 id="prep">3. Before the demo</h2>
+<div class="box"><b>The demo data is already loaded and is the only data to show.</b> It is one project, "Sunrise Heights – 3BHK Interiors". Do <b>not</b> click "Add sample project" and do not create new records. The script below only <i>shows</i> the data and approves the 3 items left pending on purpose.</div>
 <ul>
   <li><input type="checkbox"> Open the site 10 minutes early and sign in as Pranay. The first page after a quiet period can take a few seconds; later pages take about 1–2 seconds.</li>
-  <li><input type="checkbox"> Sign in as Tushar on a phone (or a second browser window) to play the site engineer.</li>
-  <li><input type="checkbox"> Keep a small photo on the phone for the site update, and one PDF or image for the document upload.</li>
-  <li><input type="checkbox"> <b>Use a fresh copy so the demo doesn't disturb the original data:</b> Settings → <b>Add sample project</b>. Run the whole demo inside that copy, then <b>Archive</b> it afterward (project → Actions → Archive).</li>
-  <li><input type="checkbox"> Make sure Tushar is on the Team tab of the project you demo (project → Team → Add to project).</li>
+  <li><input type="checkbox"> Sign in as Tushar on a phone (or a second browser window) to show the site engineer's limited view.</li>
+  <li><input type="checkbox"> Check the dashboard shows <b>3 pending approvals</b>. If it shows 0, the live approvals were already used.</li>
   <li><input type="checkbox"> Close other tabs and turn off notifications on the laptop.</li>
 </ul>
 
-<h2 id="script">4. Demo script (about 15–20 minutes)</h2>
-<p>Each step says what to click, what to say and what the client should see. <span class="say">Italic text is a suggested line.</span></p>
+<h3>What the demo data contains</h3>
+<table>
+  <tr><th>Area</th><th>What you will see</th></tr>
+  <tr><td>Project</td><td>Sunrise Heights – 3BHK Interiors, Baner, Pune. Client "Mehta Family (demo client)". Contract ₹14,50,000, budget ₹11,50,000, 16 Nov 2026 to 15 Mar 2027. Progress 7%.</td></tr>
+  <tr><td>BOQ</td><td>10 approved items. Estimate ₹11,09,400, client value ₹14,30,100, margin ₹3,20,700. Brick partitions 100% done, wiring 47%.</td></tr>
+  <tr><td>Tasks</td><td>8 tasks: 2 completed (demolition, brick partitions), 1 in progress (wiring, 47%), 5 to do. Most are linked to a BOQ item.</td></tr>
+  <tr><td>Site updates</td><td>4 approved (one with a photo of the east-wing brickwork) and <b>1 pending</b> (plastering and floor levelling, 4 Dec).</td></tr>
+  <tr><td>Purchasing</td><td>4 vendors, 9 materials. <b>PO-0001</b> BrightLine Electricals: partly received (wire 6 of 6, switches 48 of 90 accepted, 2 damaged). <b>PO-0002</b> Metro Ply &amp; Laminates: received. <b>PO-0003</b> tiles, 1,300 sqft: ordered, nothing delivered yet. 3 requests approved, <b>1 pending</b> (paint and putty).</td></tr>
+  <tr><td>Stock</td><td>Plywood and laminate, wire and switches on site. 20 sheets of plywood and 3 coils of wire already issued to work.</td></tr>
+  <tr><td>Expenses</td><td>4 approved (₹1,70,300 in total, one with a receipt) and <b>1 pending</b> (scaffolding and drilling machine rental, ₹9,500).</td></tr>
+  <tr><td>Documents</td><td>5 files in 4 folders. The floor plan has version 2.</td></tr>
+  <tr><td>Money (Reports)</td><td>Budget ₹11,50,000 · Actual ₹3,47,280 · Committed ₹1,01,370 · Available ₹7,01,350 · 39% used · 7% progress.</td></tr>
+</table>
+<p>The site updates, requests and expenses were entered under Pranay's name, so "submitted by" shows Pranay everywhere.</p>
+
+<h2 id="script">4. Demo script (about 15 minutes, show-only)</h2>
+<p>Each step says what to click, what to say and what the client should see. <span class="say">Italic text is a suggested line.</span> Steps 5, 6 and 7 each include one live approval using the items left pending.</p>
 
 <div class="step"><b class="t">Step 1 – Dashboard (1 min)</b><br>
-Sign in as Pranay. Point to: active projects, total value, <b>pending approvals</b>, overdue tasks, progress per project, recent site updates, and the five quick buttons (New project, Daily update, Request material, Add expense, Approvals).<br>
+Sign in as Pranay. Point to: 1 active project, ₹14.5 L total value, <b>3 pending approvals</b>, overdue tasks (none), progress 7%, "39% of budget used or committed", and the latest site updates.<br>
 <span class="say">"This is the owner's morning view: what is on track, what is late, what is waiting for me."</span></div>
 
-<div class="step"><b class="t">Step 2 – Open a project (2 min)</b><br>
-Projects → open <b>Corporate Office Fit-out</b>. Show the Overview: progress by work category, next tasks, latest site updates, budget used. Show the tab row across the top.<br>
+<div class="step"><b class="t">Step 2 – Open the project (1 min)</b><br>
+Projects → <b>Sunrise Heights – 3BHK Interiors</b>. Show the Overview: progress by work category, next tasks, latest site updates, budget used. Show the tab row.<br>
 <span class="say">"Everything about this job lives here. Site, office and accounts all see the same numbers."</span></div>
 
 <div class="step"><b class="t">Step 3 – BOQ (2 min)</b><br>
-BOQ tab. Show categories, quantity, estimated rate vs client rate, completed quantity and %. Add one item (category, unit, name, quantity, rate): it appears as a <b>draft</b>. Click <b>Approve draft item</b>. Show the <b>Excel</b> and <b>PDF</b> buttons (and the import template if you want to show bulk entry).<br>
-<span class="say">"Estimate and client rate sit side by side, so margin is visible from day one. Progress comes only from approved site work."</span></div>
+BOQ tab. Show the 10 items with quantity, estimated rate vs client rate, completed quantity and %. Point at the totals: estimate ₹11,09,400, client value ₹14,30,100, margin ₹3,20,700. Show the <b>Excel</b> and <b>PDF</b> buttons.<br>
+<span class="say">"Estimate and client rate sit side by side, so margin is visible from day one. Progress comes only from approved site work."</span> <i>(Do not add items.)</i></div>
 
 <div class="step"><b class="t">Step 4 – Tasks (2 min)</b><br>
-Tasks &amp; Schedule tab. Switch between <b>Board</b>, <b>List</b> and <b>Timeline</b>. Add a task (title, assignee, optional BOQ item, priority, dates). Move one with Start / Done.<br>
+Tasks &amp; Schedule tab. Switch between <b>Board</b>, <b>List</b> and <b>Timeline</b>. Point at "Electrical wiring and conduit": <b>In progress, 47% (from BOQ)</b>, and "Brick partitions and plastering": <b>Completed</b>. Nobody moved those by hand.<br>
 <span class="say">"Tasks linked to a BOQ item follow that item's progress automatically."</span></div>
 
-<div class="step"><b class="t">Step 5 – Site update from the phone, then approval (4 min) – the key moment</b><br>
-<b>On the phone, signed in as Tushar:</b> Projects → the project → Site Updates → new update. Enter a summary, workers, hours, add a photo, and enter a quantity done against one BOQ item (only approved BOQ items are listed). Submit. It shows as pending.<br>
-<b>On the laptop, as Pranay:</b> the Approvals badge goes up. Open <b>Approvals</b>, read the update, click <b>Approve</b>.<br>
-Now show: BOQ completed quantity rose, the linked task moved, project progress and the dashboard changed.<br>
-<span class="say">"The engineer reports from site in two minutes. The manager approves in one click. The numbers update everywhere, with a record of who did what."</span></div>
+<div class="step"><b class="t">Step 5 – Site updates and one live approval (3 min) – the key moment</b><br>
+Site Updates tab: open the update with the photo ("Brick partition work started in the east wing", 30 Nov, 190 sqft done) and show what the engineer reported: workers, hours, photo, quantity.<br>
+Then <b>Approvals</b> → Site updates → read the pending update → <b>Approve</b>.<br>
+<i>Note:</i> this pending update has no quantities, so the progress % will not move. Say that progress rises only when an update carries quantities, and point back to the earlier updates (brick 100%, wiring 47%) as proof.<br>
+<span class="say">"The engineer reports from site in two minutes. The manager approves in one click. Every number updates, with a record of who did what."</span></div>
 
-<div class="step"><b class="t">Step 6 – Procurement chain (4 min)</b><br>
-1. As Tushar: Purchases → New request (or project → Materials). Pick project, materials and quantities. Submit.<br>
-2. As Pranay: Approvals → Material requests → Approve.<br>
-3. As Pranay: Purchases → <b>New purchase order</b>. Pick project, vendor, materials, quantity and rate. The PO number (PO-00xx) is created automatically. Open the PO to show Print / Save PDF.<br>
-4. On the PO page, under <b>Record delivery</b>, enter received and accepted quantities for part of the order. Status becomes <b>Partially received</b>. Deliver the rest: status becomes <b>Received</b>.<br>
-5. Inventory (or project Materials tab): stock rose by the accepted quantity. Use <b>Issue material to work</b> to issue some to a BOQ item.<br>
+<div class="step"><b class="t">Step 6 – Purchasing and stock (3 min)</b><br>
+Purchases: show <b>PO-0001</b> (Partially received), <b>PO-0002</b> (Received) and <b>PO-0003</b> (Ordered). Open <b>PO-0001</b>: wire 6 of 6, switches 48 of 90, 42 pending, with "2 damaged in transit" on the delivery note. <b>Optional safe test:</b> try receiving 50 switches (only 42 are pending); it is rejected with "You cannot receive more than was ordered", and nothing is saved.<br>
+<b>Approvals</b> → Material requests → approve the pending paint and putty request (stop there; do not raise a PO).<br>
+<b>Inventory</b>: current stock and recent movements (receipts and the issues to work). <b>Optional safe test:</b> try to issue 999 plywood; it is refused because stock is 20.<br>
 <span class="say">"Every step is approved and numbered. Stock on site is always accepted deliveries minus issues."</span></div>
 
-<div class="step"><b class="t">Step 7 – Expenses and budget (2 min)</b><br>
-Project → Expenses tab → add an expense (category, amount, date, description, optional receipt). Approve it as Pranay. Show the budget vs actual on the project and on <b>Reports</b>: budget, actual, committed (ordered but not delivered), available, % used.<br>
+<div class="step"><b class="t">Step 7 – Expenses and budget, with one live approval (2 min)</b><br>
+Project → Expenses tab: 4 approved, 1 pending (scaffolding and drilling machine rental, ₹9,500). Show the receipt on the civil contractor payment. <b>Approve</b> the pending expense.<br>
+Then <b>Reports</b>: before the approval, actual is ₹3,47,280 and available ₹7,01,350; after it, actual is ₹3,56,780 and available ₹6,91,850. Explain committed (₹1,01,370 of undelivered orders).<br>
 <span class="say">"Committed means money already promised to vendors but not yet delivered, so you see the real position before invoices arrive."</span></div>
 
 <div class="step"><b class="t">Step 8 – Documents (1 min)</b><br>
-Documents tab → folders (drawings, agreements, invoices…). Upload a file. Upload the same name again to show a new <b>version</b>; the old one is kept.<br>
-<span class="say">"Files are private and open through secure, expiring links."</span></div>
+Documents tab: folders (Architectural drawings, Electrical drawings, Client agreements, Site photographs). Open a file. Point out the floor plan has <b>version 2</b> and the first version is kept.<br>
+<span class="say">"Files are private and open through secure, expiring links."</span> <i>(Do not upload anything new.)</i></div>
 
 <div class="step"><b class="t">Step 9 – Reports and exports (1 min)</b><br>
-Reports → table of all projects (budget, actual, committed, available, utilised, progress). Download <b>Budget vs actual</b>, <b>All BOQ</b>, <b>Expenses</b>, <b>Stock</b> as Excel.</div>
+Reports → the project's budget, actual, committed, available, utilised and progress. Download <b>Budget vs actual</b>, <b>All BOQ</b>, <b>Expenses</b> and <b>Stock</b> as Excel.</div>
 
-<div class="step"><b class="t">Step 10 – Accountability and users (2 min)</b><br>
-Project → <b>Activity History</b>: every create, update and approval with who and when. Then Settings (admin only): users and roles, <b>Add a user</b>, <b>Disable</b> / <b>Enable</b>. A disabled user is refused at sign-in and logged out on their next click.<br>
-<span class="say">"Nothing changes without a trace, and you control who can get in."</span></div>
+<div class="step"><b class="t">Step 10 – Accountability, roles and users (2 min)</b><br>
+Project → <b>Activity History</b>: every create, update and approval with who and when. Then the phone, signed in as <b>Tushar</b>: the menu has no Reports or Settings, and Approvals shows no Approve buttons. Back on the laptop, Settings (admin only) lists users and roles.<br>
+<span class="say">"Nothing changes without a trace, and each person only gets what their role allows."</span><br>
+<i>Optional:</i> disable Tushar to show the lockout, then re-enable him straight away. This changes nothing else.</div>
 
 <h2 id="rules">5. Built-in rules worth showing</h2>
 <p>These are good "what if" moments. Each one is enforced by the database, not just hidden in the screen.</p>
@@ -183,7 +197,7 @@ Project → <b>Activity History</b>: every create, update and approval with who 
 <p>Every important change is logged with user and time. Approvers get notifications when something needs a decision; the Approvals page has a "Mark all read" button.</p>
 
 <h2 id="test">7. Test checklist (tick as you go)</h2>
-<p>Run this once before the demo, using the fresh sample copy. Total time about 30 minutes. "Expected" is what you should see.</p>
+<p><b>Warning: this checklist creates records.</b> Do not run it on the demo data. Use it only on a separate test setup, or after accepting that it adds rows to the demo project. About 30 minutes. "Expected" is what you should see.</p>
 
 <h3>A. Sign-in and access</h3>
 <table>
@@ -229,7 +243,7 @@ Project → <b>Activity History</b>: every create, update and approval with who 
 
 <h3>F. Users</h3>
 <table>
-  <tr><td><input type="checkbox"></td><td>Settings → Add a user (name, email, role, temporary password)</td><td>"User created". Shows in the list as Active.</td></tr>
+  <tr><td><input type="checkbox"></td><td>Settings → Add a user (name, email, role, temporary password) <i>(creates a user)</i></td><td>"User created". Shows in the list as Active.</td></tr>
   <tr><td><input type="checkbox"></td><td>Add that user to the project's Team tab</td><td>They can now see the project.</td></tr>
   <tr><td><input type="checkbox"></td><td>Disable the user, try to sign in</td><td>"Your account is disabled. Please contact your admin."</td></tr>
   <tr><td><input type="checkbox"></td><td>Enable the user, sign in again</td><td>Works.</td></tr>
@@ -245,7 +259,7 @@ Project → <b>Activity History</b>: every create, update and approval with who 
   <li><b>Add a user:</b> Settings → Add a user → give them the email and temporary password; ask them to change it. Then add them to projects (Team tab).</li>
   <li><b>Change a role:</b> Settings → pick a role → Save.</li>
   <li><b>Disable / enable:</b> Settings → Disable or Enable next to the user. Takes effect on their next click.</li>
-  <li><b>Fresh demo data:</b> Settings → Add sample project. Archive it when finished.</li>
+  <li><b>Demo data:</b> already loaded. Do not click Add sample project during the demo. If you ever need a throwaway copy, use Add sample project and archive it afterwards.</li>
   <li><b>Clean up after a demo:</b> archive the demo copy; delete test tasks (Delete button on the task) and test BOQ items if you added them to a real project.</li>
 </ul>
 
