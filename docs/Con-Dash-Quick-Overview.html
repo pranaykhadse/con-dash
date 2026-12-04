@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Con Dash – Quick Overview</title>
+<style>
+  :root { --amber:#b45309; --ink:#0f172a; --mut:#475569; --line:#cbd5e1; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { font: 13.5px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); max-width: 860px; margin: 0 auto; padding: 22px 22px 30px; }
+  h1 { font-size: 26px; margin: 0 0 2px; } h1 span { color: var(--amber); }
+  h2 { font-size: 15.5px; margin: 16px 0 4px; color: var(--amber); }
+  p, li { margin: 3px 0; } ul, ol { padding-left: 20px; margin: 4px 0; }
+  .sub { color: var(--mut); margin: 0 0 8px; }
+  .box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 12.5px; }
+  th, td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }
+  @media print { body { padding: 0; font-size: 12px; } }
+</style>
+</head>
+<body>
+
+<h1>Con <span>Dash</span> – Quick Overview</h1>
+<p class="sub">Construction &amp; interior project management. Read this in 5 minutes before the demo.</p>
+
+<div class="box"><b>Open:</b> <code>https://con-dash.netlify.app</code> &nbsp;|&nbsp; Use two logins: <b>Pranay (Admin)</b> on the laptop and <b>Tushar (Site engineer)</b> on a phone. Ask Pranay for the passwords.</div>
+
+<h2>The one idea to say</h2>
+<p>A site engineer submits a daily update from a phone. The manager approves it in one click. BOQ progress, tasks, project % and the dashboard all update by themselves. <b>Nobody types progress twice.</b></p>
+
+<h2>The 8 modules</h2>
+<table>
+  <tr><th style="width:24%">Module</th><th>In one line</th></tr>
+  <tr><td>Dashboard</td><td>Owner's morning view: progress, budget used, overdue tasks, pending approvals</td></tr>
+  <tr><td>Projects</td><td>One workspace per job, with tabs for everything below</td></tr>
+  <tr><td>BOQ</td><td>Items, quantities, estimated vs client rate; progress is measured against it</td></tr>
+  <tr><td>Tasks</td><td>Board, list and timeline views</td></tr>
+  <tr><td>Site updates</td><td>Daily report with photos and quantities done; needs approval</td></tr>
+  <tr><td>Purchase &amp; materials</td><td>Request → approve → PO → delivery → stock → issue to work</td></tr>
+  <tr><td>Expenses</td><td>Costs with receipts and approval; feeds budget vs actual</td></tr>
+  <tr><td>Documents</td><td>Drawings and agreements in folders, with versions</td></tr>
+</table>
+
+<div class="cols">
+<div>
+<h2>The roles</h2>
+<ul>
+  <li><b>Admin:</b> everything.</li>
+  <li><b>Project manager:</b> approves updates, requests and expenses.</li>
+  <li><b>Site engineer:</b> submits updates and requests; approves nothing.</li>
+  <li><b>Purchase team:</b> creates POs.</li>
+  <li><b>Finance:</b> approves expenses, sees reports.</li>
+</ul>
+<p>A non-admin only sees projects they are added to under the project's <b>Team</b> tab.</p>
+
+<h2>Cost words</h2>
+<ul>
+  <li><b>Actual:</b> approved expenses + delivered materials.</li>
+  <li><b>Committed:</b> ordered, not yet delivered.</li>
+  <li><b>Available:</b> budget − actual − committed.</li>
+</ul>
+
+<h2>Impressive "what if" moments</h2>
+<ul>
+  <li>Receive more than was ordered: rejected.</li>
+  <li>The engineer has no Approve button on their own work.</li>
+  <li>A disabled user is refused at sign-in.</li>
+</ul>
+</div>
+
+<div>
+<h2>Demo in 10 moves</h2>
+<ol>
+  <li><b>Dashboard:</b> pending approvals and progress.</li>
+  <li><b>Open "Corporate Office Fit-out":</b> overview and tabs.</li>
+  <li><b>BOQ:</b> add an item (draft), then approve it.</li>
+  <li><b>Tasks:</b> board, list, timeline.</li>
+  <li><b>Phone as Tushar:</b> submit a site update with photo and quantity. <b>Laptop as Pranay:</b> Approvals → Approve; show progress rise.</li>
+  <li><b>Purchasing:</b> request → approve → New PO → deliver part, then the rest. Stock goes up.</li>
+  <li><b>Expenses:</b> add and approve one; Reports shows budget, actual, committed, available.</li>
+  <li><b>Documents:</b> upload a file; upload the same name again for a new version.</li>
+  <li><b>Reports:</b> download an Excel file.</li>
+  <li><b>Activity History and Settings:</b> every change is logged; admin adds and disables users.</li>
+</ol>
+</div>
+</div>
+
+<h2>Before you start</h2>
+<ul>
+  <li>Sign in 10 minutes early. The first page after a quiet spell can take 3–5 seconds.</li>
+  <li><b>Settings → Add sample project</b> for a fresh copy; archive it afterwards.</li>
+  <li>Make sure Tushar is on that project's Team tab. Have a photo ready on the phone.</li>
+</ul>
+
+<h2>If asked about gaps</h2>
+<p>Not built yet: comments, real PDF files (it uses print-to-PDF), quote comparison, a client portal, a native app and offline mode.</p>
+
+<p class="sub" style="margin-top:12px">Full detail: <code>Con-Dash-Demo-and-Test-Guide.pdf</code> &nbsp;|&nbsp; Client questions: <code>Con-Dash-Client-Questions.pdf</code></p>
+</body>
+</html>
