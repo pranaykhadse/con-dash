@@ -8,6 +8,13 @@ export async function login(fd: FormData) {
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email: str(fd, "email"), password: str(fd, "password") });
   if (error) redirect(`/login?error=${encodeURIComponent(error.message)}`);
+  // Block disabled accounts at the door (their profile is hidden from them by RLS).
+  const { data: u } = await supabase.auth.getUser();
+  const { data: profile } = await supabase.from("profiles").select("active").eq("id", u.user?.id ?? "").maybeSingle();
+  if (!profile || profile.active === false) {
+    await supabase.auth.signOut();
+    redirect(`/login?error=${encodeURIComponent("Your account is disabled. Please contact your admin.")}`);
+  }
   redirect("/dashboard");
 }
 

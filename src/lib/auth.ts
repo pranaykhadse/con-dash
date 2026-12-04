@@ -18,9 +18,10 @@ export const getCtx = cache(async (): Promise<Ctx> => {
   const user = { id: sub, email: claims?.claims?.email as string | undefined };
   const { data: profile } = await supabase
     .from("profiles")
-    .select("id, org_id, full_name, role, email")
+    .select("id, org_id, full_name, role, email, active")
     .eq("id", user.id)
     .single();
-  if (!profile) redirect("/login");
-  return { supabase, user, profile: profile as Ctx["profile"] };
+  // Disabled users cannot see their own profile (RLS), so a missing or inactive profile means blocked.
+  if (!profile || profile.active === false) redirect("/auth/blocked");
+  return { supabase, user, profile: profile as unknown as Ctx["profile"] };
 });
