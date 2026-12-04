@@ -27,6 +27,8 @@ const MATRIX = {
   approveExpense: ["admin", "project_manager", "finance"],
   viewFinance: ["admin", "project_manager", "finance"],
   manageUsers: A,
+  raiseSnag: [...AP, "site_engineer"],
+  verifySnag: AP,
   manageDocs: [...AP, "site_engineer"],
 } satisfies Record<string, Role[]>;
 

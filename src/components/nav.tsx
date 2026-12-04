@@ -82,7 +82,7 @@ export function ProjectTabs({ id }: { id: string }) {
   const path = usePathname();
   const base = `/projects/${id}`;
   const tabs = [
-    ["", "Overview"], ["/boq", "BOQ"], ["/tasks", "Tasks & Schedule"], ["/site", "Site Updates"], ["/materials", "Materials"],
+    ["", "Overview"], ["/boq", "BOQ"], ["/tasks", "Tasks & Schedule"], ["/site", "Site Updates"], ["/dpr", "DPR"], ["/snags", "Snags"], ["/materials", "Materials"],
     ["/expenses", "Expenses"], ["/documents", "Documents"], ["/team", "Team"], ["/activity", "Activity History"],
   ];
   return (
