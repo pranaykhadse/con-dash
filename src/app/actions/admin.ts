@@ -29,7 +29,10 @@ export async function inviteUser(fd: FormData) {
   const uid = data.user!.id;
   const { data: auto } = await admin.from("profiles").select("org_id").eq("id", uid).maybeSingle();
   if (auto && auto.org_id !== profile.org_id) {
-    await admin.from("organisations").delete().eq("id", auto.org_id); // cascades the auto-created profile and sample project
+    // Delete the auto-created sample project first: removing the organisation directly fails because the audit
+    // trigger writes a log row that points at the organisation being deleted.
+    await admin.from("projects").delete().eq("org_id", auto.org_id);
+    await admin.from("organisations").delete().eq("id", auto.org_id); // then the org and the auto-created profile
   }
   const { error: pe } = await admin.from("profiles").upsert({ id: uid, org_id: profile.org_id, full_name, email, role });
   if (pe) {
