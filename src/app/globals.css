@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #d97706;
+  --color-brand-dark: #b45309;
+  --color-ink: #0f172a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body { background: #f4f5f7; color: #0f172a; }
+
+@layer components {
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+  .card-pad { @apply p-4 sm:p-5; }
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 transition hover:bg-slate-50 active:scale-[.98] disabled:opacity-50; }
+  .btn-primary { @apply border-amber-600 bg-amber-600 text-white hover:bg-amber-700; }
+  .btn-danger { @apply border-red-200 text-red-700 hover:bg-red-50; }
+  .btn-sm { @apply min-h-8 px-3 text-xs; }
+  .input { @apply min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-200; }
+  textarea.input { @apply py-2; }
+  .label { @apply mb-1 block text-xs font-medium text-slate-600; }
+  .th { @apply whitespace-nowrap bg-slate-50 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .td { @apply border-t border-slate-100 px-3 py-2 text-sm; }
+  .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium; }
+  .h-page { @apply text-xl font-semibold tracking-tight sm:text-2xl; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media print {
+  aside, nav, .no-print { display: none !important; }
+  body { background: white; }
+  .card { box-shadow: none; }
 }
