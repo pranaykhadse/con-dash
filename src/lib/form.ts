@@ -15,7 +15,7 @@ export const back = (fd: FormData, fallback = "/dashboard") => str(fd, "back") |
 /** Redirect back to a page with a message the Flash component shows. */
 export function flash(path: string, kind: "ok" | "error", msg: string): never {
   const sep = path.includes("?") ? "&" : "?";
-  revalidatePath(path.split("?")[0], "layout");
+  revalidatePath("/", "layout"); // purge the client router cache too, so cached pages never show stale data
   redirect(`${path}${sep}${kind}=${encodeURIComponent(msg)}`);
 }
 
